@@ -1,0 +1,18 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۳ — مسیر جایگزین ۱: درخواست عملیات ۴ تا ۱۲ پس از خروج
+
+actor "مهمان" as G
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "درخواست یکی از عملیات ۴ تا ۱۲" as o1
+rectangle "نشست کاربر" as o2
+card "ابتدا وارد حساب خود شوید" as o3
+
+G --> o1 : ۱. می‌فرستد
+o1 --> S : به
+S --> o2 : ۲. بررسی می‌کند
+G <-- o3 : به
+o3 <-- S : ۳. نمایش می‌دهد
+@enduml
