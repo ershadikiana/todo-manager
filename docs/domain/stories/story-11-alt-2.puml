@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۱۱ — مسیر جایگزین ۲: کاربر انصراف می‌دهد
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "تأیید حذف" as o1
+rectangle "انصراف" as o2
+rectangle "کار در فهرست" as o3
+card "حذف لغو شد" as o4
+
+U <-- o1 : از
+o1 <-- S : ۱. درخواست می‌کند
+U --> o2 : ۲. اعلام می‌کند
+o2 --> S : به
+S --> o3 : ۳. نگه می‌دارد
+U <-- o4 : به
+o4 <-- S : ۴. نمایش می‌دهد
+@enduml

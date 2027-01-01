@@ -1,0 +1,28 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۹ — ویرایش کار (مسیر اصلی)
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "شناسهٔ کار" as o1
+rectangle "مالکیت و انجام‌نشده بودن کار" as o2
+rectangle "مقادیر فعلی کار" as o3
+rectangle "عنوان، اولویت یا مهلت جدید" as o4
+rectangle "درستی همهٔ مقادیر جدید" as o5
+rectangle "تغییرات کار" as o6
+card "کار ویرایش شد" as o7
+
+U --> o1 : ۱. وارد می‌کند
+o1 --> S : در
+S --> o2 : ۲. بررسی می‌کند
+U <-- o3 : به
+o3 <-- S : ۳. نمایش می‌دهد
+U --> o4 : ۴. وارد می‌کند
+o4 --> S : در
+S --> o5 : ۵. بررسی می‌کند
+S --> o6 : ۶. یکجا ثبت می‌کند
+U <-- o7 : به
+o7 <-- S : ۷. نمایش می‌دهد
+@enduml

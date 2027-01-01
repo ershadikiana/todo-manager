@@ -1,0 +1,16 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۸ — مسیر جایگزین ۲: فهرست خالی است
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "شناسهٔ فهرست" as o1
+card "این فهرست خالی است" as o2
+
+U --> o1 : ۱. وارد می‌کند
+o1 --> S : در
+U <-- o2 : به
+o2 <-- S : ۲. نمایش می‌دهد
+@enduml
