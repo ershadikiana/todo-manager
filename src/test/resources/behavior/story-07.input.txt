@@ -1,0 +1,87 @@
+# Story 7: add a task
+1
+sara
+password1
+2
+sara
+password1
+1
+خرید
+# unknown list
+4
+99
+# empty and too long title
+4
+1
+   
+1
+
+4
+1
+تتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتت
+1
+
+# wrong priority
+4
+1
+نان
+4
+
+4
+1
+نان
+
+
+# date that does not exist, wrong format, yesterday
+4
+1
+نان
+1
+2027-02-29
+4
+1
+نان
+1
+2027/02/01
+4
+1
+نان
+1
+2026-12-31
+# nothing was added
+5
+1
+# valid: no deadline, today, future; duplicate title; 80 characters; Persian digits
+4
+1
+  نان  
+1
+
+4
+1
+نان
+2
+2027-01-01
+4
+1
+ثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثثث
+3
+2028-02-29
+4
+۱
+شیر
+۳
+۲۰۲۷-۰۱-۰۵
+5
+1
+10
+# another user cannot add to this list
+1
+reza
+password2
+2
+reza
+password2
+4
+1
+0

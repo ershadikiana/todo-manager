@@ -1,0 +1,26 @@
+# Story 1: register
+# empty username
+1
+   
+password1
+# empty password
+1
+sara
+
+# password shorter than 8
+1
+sara
+1234567
+# success, username is trimmed
+1
+  sara  
+password1
+# duplicate after trimming
+1
+ sara
+password2
+# the first password still works
+2
+sara
+password1
+0
