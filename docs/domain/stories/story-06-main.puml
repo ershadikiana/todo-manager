@@ -1,0 +1,20 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۶ — حذف فهرست (مسیر اصلی)
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "شناسهٔ فهرست" as o1
+rectangle "مالکیت و خالی بودن فهرست" as o2
+rectangle "فهرست" as o3
+card "فهرست حذف شد" as o4
+
+U --> o1 : ۱. وارد می‌کند
+o1 --> S : در
+S --> o2 : ۲. بررسی می‌کند
+S --> o3 : ۳. حذف می‌کند
+U <-- o4 : به
+o4 <-- S : ۴. نمایش می‌دهد
+@enduml
