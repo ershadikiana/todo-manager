@@ -26,6 +26,13 @@ public class Task {
         this.status = TaskStatus.UNDONE;
     }
 
+    /** Returns an independent task with the same values, so a repository can protect its stored state. */
+    public Task copy() {
+        Task copy = new Task(id, listId, title, priority, deadline);
+        copy.status = status;
+        return copy;
+    }
+
     /** Replaces the editable values together. A null deadline removes the deadline. */
     public void edit(TaskTitle newTitle, Priority newPriority, Deadline newDeadline) {
         ensureEditable();
