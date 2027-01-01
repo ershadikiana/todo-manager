@@ -1,0 +1,18 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۷ — مسیر جایگزین ۲: عنوان، اولویت یا مهلت نامعتبر است
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "مقدار نامعتبر" as o1
+rectangle "درستی مقادیر کار" as o2
+card "دلیل نامعتبر بودن مقدار" as o3
+
+U --> o1 : ۱. وارد می‌کند
+o1 --> S : در
+S --> o2 : ۲. بررسی می‌کند
+U <-- o3 : به
+o3 <-- S : ۳. نمایش می‌دهد
+@enduml

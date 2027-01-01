@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۴ — ایجاد فهرست (مسیر اصلی)
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "نام فهرست" as o1
+rectangle "طول و یکتایی نام فهرست" as o2
+rectangle "فهرست" as o3
+rectangle "شناسهٔ فهرست" as o4
+
+U --> o1 : ۱. وارد می‌کند
+o1 --> S : در
+S --> o2 : ۲. بررسی می‌کند
+U <-- o3 : برای
+o3 <-- S : ۳. می‌سازد
+U <-- o4 : به
+o4 <-- S : ۴. نمایش می‌دهد
+@enduml
