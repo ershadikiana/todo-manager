@@ -1,0 +1,21 @@
+# Story 2: log in
+1
+sara
+password1
+# wrong password, unknown user, empty username: stays guest
+2
+sara
+password2
+2
+reza
+password1
+2
+
+password1
+# menu options of a user are not available to a guest
+9
+# success
+2
+ sara 
+password1
+0

@@ -1,0 +1,34 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ClassBackgroundColor #F7FAFD
+skinparam ClassBorderColor #2F6DA8
+skinparam ClassHeaderBackgroundColor #E3EEF9
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #888888
+skinparam PackageBackgroundColor white
+skinparam NoteBackgroundColor #FFF4D1
+skinparam NoteBorderColor #B88700
+hide circle
+hide empty members
+title نمودار استقرار
+
+node "رایانهٔ کاربر" <<device>> {
+  node "ترمینال (UTF-8)" <<execution environment>> as term
+  node "Java 17+ (JVM)" <<execution environment>> as jvm {
+    artifact "todo-manager.jar" <<artifact>> as jar
+    database "حافظهٔ برنامه (RAM)" as ram
+  }
+}
+actor "مهمان / کاربر" as u
+u --> term : صفحه‌کلید و نمایشگر
+term <--> jar : stdin / stdout
+jar <--> ram : InMemory*Repository
+note bottom of ram
+  با بسته شدن برنامه،
+  داده‌ها از بین می‌روند.
+end note
+@enduml

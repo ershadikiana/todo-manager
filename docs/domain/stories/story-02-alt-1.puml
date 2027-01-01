@@ -1,0 +1,18 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۲ — مسیر جایگزین ۱: نام کاربری یا رمز عبور نادرست است
+
+actor "مهمان" as G
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "نام کاربری یا رمز عبور نادرست" as o1
+rectangle "درستی نام کاربری و رمز عبور" as o2
+card "نام کاربری یا رمز عبور نادرست است" as o3
+
+G --> o1 : ۱. وارد می‌کند
+o1 --> S : در
+S --> o2 : ۲. بررسی می‌کند
+G <-- o3 : به
+o3 <-- S : ۳. نمایش می‌دهد
+@enduml

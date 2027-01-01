@@ -1,0 +1,53 @@
+# Story 10: change the status of a task
+1
+sara
+password1
+2
+sara
+password1
+1
+خرید
+4
+1
+نان
+1
+
+2
+# already undone
+7
+1
+2
+# done
+7
+1
+1
+2
+# already done
+7
+1
+1
+# back to undone
+7
+1
+2
+2
+# wrong option and unknown task
+7
+1
+5
+7
+99
+1
+5
+1
+10
+1
+reza
+password2
+2
+reza
+password2
+7
+1
+1
+0

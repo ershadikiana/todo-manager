@@ -1,0 +1,53 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ActivityBackgroundColor #E3EEF9
+skinparam ActivityBorderColor #2F6DA8
+skinparam ActivityDiamondBackgroundColor #FFF4D1
+skinparam ActivityDiamondBorderColor #B88700
+skinparam ArrowColor #333333
+title نمودار فعالیت ۳ — ویرایش کار (داستان ۹)
+
+skinparam swimlaneBorderColor #888888
+|cli|
+start
+:دریافت شناسهٔ کار;
+|سرویس|
+if (کار وجود دارد و متعلق به کاربر است؟) then (خیر)
+  |cli|
+  :نمایش «مورد یافت نشد»;
+  stop
+else (بله)
+endif
+|سرویس|
+if (کار انجام‌نشده است؟) then (خیر)
+  |cli|
+  :نمایش «کار انجام‌شده قابل ویرایش نیست»;
+  stop
+else (بله)
+endif
+|cli|
+:نمایش مقادیر فعلی;
+:دریافت مقادیر جدید;
+if (قالب تاریخ و گزینهٔ اولویت درست است؟) then (خیر)
+  :نمایش خطا;
+  stop
+else (بله)
+endif
+|سرویس|
+if (دست‌کم یک مقدار جدید هست و همه معتبرند؟) then (خیر)
+  |cli|
+  :نمایش خطا؛ هیچ تغییری ثبت نمی‌شود;
+  stop
+else (بله)
+endif
+|سرویس|
+:اعمال همهٔ تغییرات روی کار;
+|مخزن|
+:ذخیرهٔ کار;
+|cli|
+:نمایش «کار ویرایش شد»;
+stop
+@enduml

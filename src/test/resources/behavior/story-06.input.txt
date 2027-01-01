@@ -1,0 +1,60 @@
+# Story 6: delete a list
+1
+sara
+password1
+2
+sara
+password1
+1
+خرید
+1
+دانشگاه
+# unknown id and text instead of a number
+3
+99
+3
+abc
+# a list with an undone task
+4
+1
+نان
+1
+
+3
+1
+# a list with a done task
+7
+1
+1
+3
+1
+# nothing was deleted
+2
+# an empty list
+3
+2
+2
+# after deleting the task the list can be deleted
+8
+1
+بله
+3
+1
+2
+10
+# another user's list is "not found"
+2
+sara
+password1
+1
+خصوصی
+10
+1
+reza
+password2
+2
+reza
+password2
+3
+3
+0

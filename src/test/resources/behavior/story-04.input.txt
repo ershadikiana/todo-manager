@@ -1,0 +1,31 @@
+# Story 4: create a list
+1
+sara
+password1
+2
+sara
+password1
+1
+   
+1
+ااااااااااااااااااااااااااااااااااااااااا
+1
+  بببببببببببببببببببببببببببببببببببببببب  
+1
+خرید
+# duplicate after trimming
+1
+ خرید 
+2
+10
+# another user may use the same name
+1
+reza
+password2
+2
+reza
+password2
+1
+خرید
+2
+0

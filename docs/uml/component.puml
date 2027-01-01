@@ -1,0 +1,52 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ClassBackgroundColor #F7FAFD
+skinparam ClassBorderColor #2F6DA8
+skinparam ClassHeaderBackgroundColor #E3EEF9
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #888888
+skinparam PackageBackgroundColor white
+skinparam NoteBackgroundColor #FFF4D1
+skinparam NoteBorderColor #B88700
+hide circle
+hide empty members
+title نمودار کامپوننت — معماری لایه‌ای
+
+skinparam componentStyle uml2
+skinparam ranksep 45
+component "app" as app <<راه‌اندازی>>
+component "cli" as cli <<لایهٔ نمایش>>
+component "service" as service <<لایهٔ سرویس>>
+component "repository.memory" as memory <<لایهٔ داده>>
+component "model" as model <<دامنه>>
+component "exception" as exc <<مشترک>>
+
+interface UserRepository as ur
+interface TaskListRepository as lr
+interface TaskRepository as tr
+interface "AuthService\nTaskListService\nTaskService" as api
+
+service -up- api
+cli ..( api : use
+service ..( ur
+service ..( lr
+service ..( tr
+memory -up- ur
+memory -up- lr
+memory -up- tr
+app .> cli : create
+app ..> service : create
+app ..> memory : create
+memory ..> model
+service ..> model
+cli ..> model
+model ..> exc
+note right of ur
+  واسط‌ها در بستهٔ repository هستند.
+  سرویس فقط همین واسط‌ها را می‌شناسد.
+end note
+@enduml
