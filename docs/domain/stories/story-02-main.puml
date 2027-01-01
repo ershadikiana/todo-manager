@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۲ — ورود (مسیر اصلی)
+
+actor "مهمان" as G
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "نام کاربری و رمز عبور" as o1
+rectangle "درستی نام کاربری و رمز عبور" as o2
+rectangle "نشست کاربر" as o3
+card "خوش آمدید" as o4
+
+G --> o1 : ۱. وارد می‌کند
+o1 --> S : در
+S --> o2 : ۲. بررسی می‌کند
+G <-- o3 : برای
+o3 <-- S : ۳. باز می‌کند
+G <-- o4 : به
+o4 <-- S : ۴. نمایش می‌دهد
+@enduml

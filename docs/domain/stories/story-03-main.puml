@@ -1,0 +1,18 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۳ — خروج (مسیر اصلی)
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "درخواست خروج" as o1
+rectangle "نشست کاربر" as o2
+card "از حساب خود خارج شدید" as o3
+
+U --> o1 : ۱. می‌فرستد
+o1 --> S : به
+S --> o2 : ۲. می‌بندد
+U <-- o3 : به
+o3 <-- S : ۳. نمایش می‌دهد
+@enduml
