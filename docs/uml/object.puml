@@ -1,0 +1,79 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ClassBackgroundColor #F7FAFD
+skinparam ClassBorderColor #2F6DA8
+skinparam ClassHeaderBackgroundColor #E3EEF9
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #888888
+skinparam PackageBackgroundColor white
+skinparam NoteBackgroundColor #FFF4D1
+skinparam NoteBorderColor #B88700
+hide circle
+hide empty members
+title نمودار شیء — یک کاربر با دو فهرست و دو کار
+
+object "sara: User" as sara {
+  id = 1
+}
+object ": Username" as un {
+  value = "sara"
+}
+object ": PasswordHash" as ph {
+  value = "salt:hash"
+}
+object "shopping: TaskList" as l1 {
+  id = 1
+  ownerId = 1
+}
+object ": ListName" as n1 {
+  value = "خرید"
+}
+object "university: TaskList" as l2 {
+  id = 2
+  ownerId = 1
+}
+object ": ListName" as n2 {
+  value = "دانشگاه"
+}
+object "bread: Task" as t1 {
+  id = 1
+  listId = 1
+  priority = LOW
+  deadline = null
+  status = DONE
+}
+object ": TaskTitle" as tt1 {
+  value = "نان"
+}
+object "exercise: Task" as t2 {
+  id = 2
+  listId = 2
+  priority = HIGH
+  status = UNDONE
+}
+object ": TaskTitle" as tt2 {
+  value = "تمرین اول"
+}
+object ": Deadline" as d2 {
+  date = 2027-01-03
+}
+sara *-- un
+sara *-- ph
+l1 -up-> sara : ownerId
+l2 -up-> sara : ownerId
+l1 *-- n1
+l2 *-- n2
+t1 -up-> l1 : listId
+t2 -up-> l2 : listId
+t1 *-- tt1
+t2 *-- tt2
+t2 *-- d2
+note right of t2
+  این کار عقب‌افتاده است:
+  isOverdue(2027-01-04) = true
+end note
+@enduml

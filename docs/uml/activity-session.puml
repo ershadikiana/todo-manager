@@ -1,0 +1,45 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ActivityBackgroundColor #E3EEF9
+skinparam ActivityBorderColor #2F6DA8
+skinparam ActivityDiamondBackgroundColor #FFF4D1
+skinparam ActivityDiamondBorderColor #B88700
+skinparam ArrowColor #333333
+title نمودار فعالیت ۱ — ثبت‌نام، ورود و خروج (داستان‌های ۱ تا ۳)
+
+start
+repeat
+  :نمایش منوی مهمان;
+  switch (گزینهٔ مهمان؟)
+  case (ثبت‌نام)
+    :دریافت نام کاربری و رمز عبور;
+    if (مقادیر معتبر و نام یکتا؟) then (بله)
+      :هش کردن رمز عبور;
+      :ذخیرهٔ کاربر;
+      :نمایش پیام موفقیت;
+    else (خیر)
+      :نمایش خطا;
+    endif
+  case (ورود)
+    :دریافت نام کاربری و رمز عبور;
+    if (نام کاربری و رمز عبور درست؟) then (بله)
+      :شروع نشست;
+      repeat
+        :نمایش منوی کاربر;
+        :اجرای یکی از عملیات ۴ تا ۱۲;
+      repeat while (خروج از حساب؟) is (خیر) not (بله)
+      :پایان نشست;
+    else (خیر)
+      :نمایش خطا;
+    endif
+  endswitch
+repeat while (بستن برنامه؟) is (خیر) not (بله)
+stop
+note right
+  بستن برنامه از منوی کاربر
+  هم ممکن است.
+end note
+@enduml

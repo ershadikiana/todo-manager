@@ -1,0 +1,47 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ActivityBackgroundColor #E3EEF9
+skinparam ActivityBorderColor #2F6DA8
+skinparam ActivityDiamondBackgroundColor #FFF4D1
+skinparam ActivityDiamondBorderColor #B88700
+skinparam ArrowColor #333333
+title نمودار فعالیت ۲ — افزودن کار (داستان ۷)
+
+skinparam swimlaneBorderColor #888888
+|cli|
+start
+:دریافت شناسهٔ فهرست;
+|سرویس|
+if (فهرست وجود دارد و متعلق به کاربر است؟) then (خیر)
+  |cli|
+  :نمایش «مورد یافت نشد»;
+  stop
+else (بله)
+endif
+|cli|
+:دریافت عنوان، اولویت و مهلت;
+if (قالب تاریخ و گزینهٔ اولویت درست است؟) then (خیر)
+  :نمایش خطا;
+  stop
+else (بله)
+endif
+|سرویس|
+if (عنوان ۱ تا ۸۰ نویسه و مهلت از امروز به بعد یا خالی است؟) then (خیر)
+  |cli|
+  :نمایش خطا;
+  stop
+else (بله)
+endif
+|مخزن|
+:تخصیص شناسهٔ یکتا;
+|سرویس|
+:ساخت کار با وضعیت «انجام‌نشده»;
+|مخزن|
+:ذخیرهٔ کار;
+|cli|
+:نمایش شناسهٔ کار;
+stop
+@enduml
