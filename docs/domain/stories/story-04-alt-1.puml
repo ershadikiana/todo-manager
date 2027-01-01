@@ -1,0 +1,18 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۴ — مسیر جایگزین ۱: نام خالی یا بلندتر از ۴۰ نویسه است
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "نام فهرست نامعتبر" as o1
+rectangle "طول نام فهرست" as o2
+card "نام باید بین ۱ تا ۴۰ نویسه باشد" as o3
+
+U --> o1 : ۱. وارد می‌کند
+o1 --> S : در
+S --> o2 : ۲. بررسی می‌کند
+U <-- o3 : به
+o3 <-- S : ۳. نمایش می‌دهد
+@enduml
