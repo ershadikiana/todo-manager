@@ -1,0 +1,165 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ClassBackgroundColor #F7FAFD
+skinparam ClassBorderColor #2F6DA8
+skinparam ClassHeaderBackgroundColor #E3EEF9
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #888888
+skinparam PackageBackgroundColor white
+skinparam NoteBackgroundColor #FFF4D1
+skinparam NoteBorderColor #B88700
+hide circle
+hide empty members
+title نمودار کلاس ۲ — سرویس و مخزن
+
+package service {
+  class AuthService {
+    - userRepository: UserRepository
+    - passwordHasher: PasswordHasher
+    - session: Session
+    + AuthService(userRepository: UserRepository, passwordHasher: PasswordHasher, session: Session)
+    + register(rawUsername: String, rawPassword: String): void
+    + login(rawUsername: String, rawPassword: String): void
+    + logout(): void
+    + isLoggedIn(): boolean
+    + currentUsername(): String
+  }
+  class TaskListService {
+    - taskListRepository: TaskListRepository
+    - taskRepository: TaskRepository
+    - currentUser: CurrentUser
+    + TaskListService(taskListRepository: TaskListRepository, taskRepository: TaskRepository, currentUser: CurrentUser)
+    + createList(rawName: String): TaskList
+    + getLists(): List<ListSummary>
+    + getList(listId: long): TaskList
+    + deleteList(listId: long): void
+    - countUndone(listId: long): long
+  }
+  class TaskService {
+    - taskRepository: TaskRepository
+    - taskListRepository: TaskListRepository
+    - currentUser: CurrentUser
+    - clock: Clock
+    + TaskService(taskRepository: TaskRepository, taskListRepository: TaskListRepository, currentUser: CurrentUser, clock: Clock)
+    + addTask(listId: long, rawTitle: String, priority: Priority, deadline: LocalDate): Task
+    + getTasks(listId: long): List<Task>
+    + getTask(taskId: long): Task
+    + getEditableTask(taskId: long): Task
+    + editTask(taskId: long, edit: TaskEdit): void
+    + changeStatus(taskId: long, newStatus: TaskStatus): void
+    + deleteTask(taskId: long): void
+    + getOverdueTasks(): List<OverdueTask>
+    - newDeadline(task: Task, edit: TaskEdit): Deadline
+    - findOwnedList(listId: long): Optional<TaskList>
+    - today(): LocalDate
+  }
+  interface CurrentUser {
+    + require(): User
+  }
+  class Session {
+    - user: User
+    + start(loggedInUser: User): void
+    + end(): void
+    + isActive(): boolean
+    + require(): User
+  }
+  interface PasswordHasher {
+    + hash(password: Password): PasswordHash
+    + matches(rawPassword: String, hash: PasswordHash): boolean
+  }
+  class Pbkdf2PasswordHasher {
+    - random: SecureRandom
+    + hash(password: Password): PasswordHash
+    + matches(rawPassword: String, hash: PasswordHash): boolean
+    - derive(rawPassword: String, salt: byte[]): byte[]
+  }
+  class ListSummary <<record>> {
+    - id: long
+    - name: String
+    - undoneCount: long
+  }
+  class OverdueTask <<record>> {
+    - task: Task
+    - listName: String
+  }
+  class TaskEdit <<record>> {
+    - title: String
+    - priority: Priority
+    - deadline: LocalDate
+    - removeDeadline: boolean
+    + isEmpty(): boolean
+  }
+}
+package repository {
+  interface UserRepository {
+    + nextId(): long
+    + save(user: User): void
+    + findByUsername(username: Username): Optional<User>
+  }
+  interface TaskListRepository {
+    + nextId(): long
+    + save(list: TaskList): void
+    + findById(id: long): Optional<TaskList>
+    + findByOwnerId(ownerId: long): List<TaskList>
+    + findByOwnerIdAndName(ownerId: long, name: ListName): Optional<TaskList>
+    + deleteById(id: long): void
+  }
+  interface TaskRepository {
+    + nextId(): long
+    + save(task: Task): void
+    + findById(id: long): Optional<Task>
+    + findByListId(listId: long): List<Task>
+    + deleteById(id: long): void
+  }
+}
+package repository.memory {
+  class InMemoryUserRepository {
+    - users: Map<Long, User>
+    - lastId: long
+    + nextId(): long
+    + save(user: User): void
+    + findByUsername(username: Username): Optional<User>
+  }
+  class InMemoryTaskListRepository {
+    - lists: Map<Long, TaskList>
+    - lastId: long
+    + nextId(): long
+    + save(list: TaskList): void
+    + findById(id: long): Optional<TaskList>
+    + findByOwnerId(ownerId: long): List<TaskList>
+    + findByOwnerIdAndName(ownerId: long, name: ListName): Optional<TaskList>
+    + deleteById(id: long): void
+  }
+  class InMemoryTaskRepository {
+    - tasks: Map<Long, Task>
+    - lastId: long
+    + nextId(): long
+    + save(task: Task): void
+    + findById(id: long): Optional<Task>
+    + findByListId(listId: long): List<Task>
+    + deleteById(id: long): void
+  }
+}
+
+AuthService --> UserRepository
+AuthService --> PasswordHasher
+AuthService --> Session
+TaskListService --> TaskListRepository
+TaskListService --> TaskRepository
+TaskListService --> CurrentUser
+TaskService --> TaskRepository
+TaskService --> TaskListRepository
+TaskService --> CurrentUser
+CurrentUser <|.. Session
+PasswordHasher <|.. Pbkdf2PasswordHasher
+TaskListService ..> ListSummary
+TaskService ..> OverdueTask
+TaskService ..> TaskEdit
+UserRepository <|.. InMemoryUserRepository
+TaskListRepository <|.. InMemoryTaskListRepository
+TaskRepository <|.. InMemoryTaskRepository
+@enduml

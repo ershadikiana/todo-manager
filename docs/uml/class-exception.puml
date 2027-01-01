@@ -1,0 +1,45 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ClassBackgroundColor #F7FAFD
+skinparam ClassBorderColor #2F6DA8
+skinparam ClassHeaderBackgroundColor #E3EEF9
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #888888
+skinparam PackageBackgroundColor white
+skinparam NoteBackgroundColor #FFF4D1
+skinparam NoteBorderColor #B88700
+hide circle
+hide empty members
+title نمودار کلاس ۴ — خطاها
+
+abstract class TodoException {
+  # TodoException(message: String)
+}
+class ValidationException {
+  + ValidationException(message: String)
+}
+class NotFoundException {
+  + NotFoundException()
+}
+class OperationRejectedException {
+  + OperationRejectedException(message: String)
+}
+class AuthenticationException {
+  + AuthenticationException(message: String)
+}
+class DataAccessException {
+  + DataAccessException(message: String, cause: Throwable)
+}
+
+class RuntimeException
+RuntimeException <|-- TodoException
+RuntimeException <|-- DataAccessException
+TodoException <|-- ValidationException
+TodoException <|-- NotFoundException
+TodoException <|-- OperationRejectedException
+TodoException <|-- AuthenticationException
+@enduml

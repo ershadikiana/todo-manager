@@ -1,0 +1,135 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ClassBackgroundColor #F7FAFD
+skinparam ClassBorderColor #2F6DA8
+skinparam ClassHeaderBackgroundColor #E3EEF9
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #888888
+skinparam PackageBackgroundColor white
+skinparam NoteBackgroundColor #FFF4D1
+skinparam NoteBorderColor #B88700
+hide circle
+hide empty members
+title نمودار کلاس ۳ — رابط خط فرمان و راه‌اندازی
+
+package app {
+  class Main {
+    - Main()
+    + {static} main(args: String[]): void
+  }
+  class AppConfig {
+    - AppConfig()
+    + {static} create(clock: Clock, in: BufferedReader, out: PrintStream): Runnable
+  }
+}
+package cli {
+  class ConsoleApp {
+    - authService: AuthService
+    - io: ConsoleIO
+    - guestItems: List<MenuItem>
+    - userItems: List<MenuItem>
+    + ConsoleApp(authService: AuthService, io: ConsoleIO, guestSections: List<MenuSection>, userSections: List<MenuSection>)
+    + run(): void
+    - showMenu(): boolean
+    - {static} itemsOf(sections: List<MenuSection>): List<MenuItem>
+  }
+  interface MenuSection {
+    + items(): List<MenuItem>
+  }
+  class MenuItem <<record>> {
+    - label: String
+    - action: Runnable
+  }
+  class GuestHandler {
+    - authService: AuthService
+    - io: ConsoleIO
+    + GuestHandler(authService: AuthService, io: ConsoleIO)
+    + items(): List<MenuItem>
+    - register(): void
+    - login(): void
+  }
+  class LogoutHandler {
+    - authService: AuthService
+    - io: ConsoleIO
+    + LogoutHandler(authService: AuthService, io: ConsoleIO)
+    + items(): List<MenuItem>
+    - logout(): void
+  }
+  class TaskListHandler {
+    - taskListService: TaskListService
+    - io: ConsoleIO
+    + TaskListHandler(taskListService: TaskListService, io: ConsoleIO)
+    + items(): List<MenuItem>
+    - createList(): void
+    - viewLists(): void
+    - deleteList(): void
+  }
+  class TaskHandler {
+    - taskService: TaskService
+    - taskListService: TaskListService
+    - io: ConsoleIO
+    + TaskHandler(taskService: TaskService, taskListService: TaskListService, io: ConsoleIO)
+    + items(): List<MenuItem>
+    - addTask(): void
+    - viewTasks(): void
+    - editTask(): void
+    - changeStatus(): void
+    - deleteTask(): void
+    - viewOverdueTasks(): void
+    - format(task: Task): String
+  }
+  class ConsoleIO {
+    - in: BufferedReader
+    - out: PrintStream
+    + ConsoleIO(in: BufferedReader, out: PrintStream)
+    + print(line: String): void
+    + printError(message: String): void
+    + ask(prompt: String): String
+  }
+  class InputParser {
+    - InputParser()
+    ~ {static} parseId(text: String): long
+    ~ {static} parseDate(text: String): LocalDate
+    ~ {static} parsePriority(text: String): Priority
+    ~ {static} parseStatus(text: String): TaskStatus
+    ~ {static} normalize(text: String): String
+  }
+  class InputClosedException {
+    ~ InputClosedException()
+  }
+}
+package service {
+  class AuthService
+  class TaskListService
+  class TaskService
+}
+
+Main ..> AppConfig
+AppConfig ..> ConsoleApp : <<create>>
+ConsoleApp --> "*" MenuItem
+ConsoleApp ..> MenuSection
+ConsoleApp --> ConsoleIO
+ConsoleApp --> AuthService
+ConsoleApp ..> InputParser
+MenuSection ..> MenuItem
+MenuSection <|.. GuestHandler
+MenuSection <|.. TaskListHandler
+MenuSection <|.. TaskHandler
+MenuSection <|.. LogoutHandler
+GuestHandler --> ConsoleIO
+TaskListHandler --> ConsoleIO
+TaskHandler --> ConsoleIO
+LogoutHandler --> ConsoleIO
+TaskListHandler ..> InputParser
+TaskHandler ..> InputParser
+ConsoleIO ..> InputClosedException
+GuestHandler --> AuthService
+LogoutHandler --> AuthService
+TaskListHandler --> TaskListService
+TaskHandler --> TaskService
+TaskHandler --> TaskListService
+@enduml

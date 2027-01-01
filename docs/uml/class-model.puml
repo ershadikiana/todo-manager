@@ -1,0 +1,108 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ClassBackgroundColor #F7FAFD
+skinparam ClassBorderColor #2F6DA8
+skinparam ClassHeaderBackgroundColor #E3EEF9
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #888888
+skinparam PackageBackgroundColor white
+skinparam NoteBackgroundColor #FFF4D1
+skinparam NoteBorderColor #B88700
+hide circle
+hide empty members
+title نمودار کلاس ۱ — مدل
+
+class User {
+  - id: long
+  - username: Username
+  - passwordHash: PasswordHash
+  + User(id: long, username: Username, passwordHash: PasswordHash)
+  + id(): long
+  + username(): Username
+  + passwordHash(): PasswordHash
+}
+class TaskList {
+  - id: long
+  - ownerId: long
+  - name: ListName
+  + TaskList(id: long, ownerId: long, name: ListName)
+  + id(): long
+  + ownerId(): long
+  + name(): ListName
+  + isOwnedBy(userId: long): boolean
+}
+class Task {
+  - id: long
+  - listId: long
+  - title: TaskTitle
+  - priority: Priority
+  - deadline: Deadline
+  - status: TaskStatus
+  + Task(id: long, listId: long, title: TaskTitle, priority: Priority, deadline: Deadline)
+  + copy(): Task
+  + edit(newTitle: TaskTitle, newPriority: Priority, newDeadline: Deadline): void
+  + ensureEditable(): void
+  + changeStatus(newStatus: TaskStatus): void
+  + isUndone(): boolean
+  + isOverdue(today: LocalDate): boolean
+  + id(): long
+  + listId(): long
+  + title(): TaskTitle
+  + priority(): Priority
+  + deadline(): Optional<Deadline>
+  + status(): TaskStatus
+}
+class Username <<record>> {
+  - value: String
+}
+class Password <<record>> {
+  - value: String
+  + {static} MIN_LENGTH: int
+  + toString(): String
+}
+class PasswordHash <<record>> {
+  - value: String
+}
+class ListName <<record>> {
+  - value: String
+  + {static} MAX_LENGTH: int
+}
+class TaskTitle <<record>> {
+  - value: String
+  + {static} MAX_LENGTH: int
+}
+class Deadline <<record>> {
+  - date: LocalDate
+  + {static} recordedOn(today: LocalDate, date: LocalDate): Deadline
+  + hasPassed(today: LocalDate): boolean
+}
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  --
+  - label: String
+  + label(): String
+}
+enum TaskStatus {
+  UNDONE
+  DONE
+  --
+  - label: String
+  + label(): String
+}
+
+TaskList "0..*" --> "1" User : ownerId
+Task "0..*" --> "1" TaskList : listId
+User "1" *-- "1" Username
+User "1" *-- "1" PasswordHash
+TaskList "1" *-- "1" ListName
+Task "1" *-- "1" TaskTitle
+Task "1" *-- "0..1" Deadline
+Task "*" --> "1" Priority
+Task "*" --> "1" TaskStatus
+@enduml
