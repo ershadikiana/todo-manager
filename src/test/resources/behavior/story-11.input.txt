@@ -1,0 +1,58 @@
+# Story 11: delete a task
+1
+sara
+password1
+2
+sara
+password1
+1
+خرید
+4
+1
+نان
+1
+
+4
+1
+شیر
+1
+
+8
+99
+# cancel
+8
+1
+خیر
+5
+1
+# delete an undone task
+8
+1
+بله
+5
+1
+# delete a done task
+7
+2
+1
+8
+2
+بله
+5
+1
+# ids are not reused
+4
+1
+پنیر
+1
+
+10
+1
+reza
+password2
+2
+reza
+password2
+8
+3
+0

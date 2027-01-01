@@ -1,0 +1,110 @@
+# Story 9: edit a task
+1
+sara
+password1
+2
+sara
+password1
+1
+خرید
+4
+1
+نان
+1
+2027-01-05
+# unknown task
+6
+99
+# change everything
+6
+1
+نان سنگک
+3
+2027-01-10
+5
+1
+# change only the title
+6
+1
+نان بربری
+
+
+5
+1
+# one wrong value: nothing is saved
+6
+1
+عنوان جدید
+2
+2026-12-31
+6
+1
+   
+2
+
+6
+1
+عنوان جدید
+9
+
+6
+1
+عنوان جدید
+2
+2027-13-01
+5
+1
+# no new value
+6
+1
+
+
+
+# remove the deadline
+6
+1
+
+
+-
+5
+1
+# an old deadline may stay when it is not changed
+6
+1
+
+
+2027-01-03
+@date 2027-01-04
+6
+1
+نان قدیمی
+
+
+5
+1
+# a done task is not editable, an undone one is again
+7
+1
+1
+6
+1
+7
+1
+2
+6
+1
+نان تازه
+
+
+5
+1
+10
+1
+reza
+password2
+2
+reza
+password2
+6
+1
+0
