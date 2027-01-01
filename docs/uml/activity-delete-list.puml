@@ -1,0 +1,38 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ActivityBackgroundColor #E3EEF9
+skinparam ActivityBorderColor #2F6DA8
+skinparam ActivityDiamondBackgroundColor #FFF4D1
+skinparam ActivityDiamondBorderColor #B88700
+skinparam ArrowColor #333333
+title نمودار فعالیت ۴ — حذف فهرست (داستان ۶)
+
+skinparam swimlaneBorderColor #888888
+|cli|
+start
+:دریافت شناسهٔ فهرست;
+|سرویس|
+if (فهرست وجود دارد و متعلق به کاربر است؟) then (خیر)
+  |cli|
+  :نمایش «مورد یافت نشد»;
+  stop
+else (بله)
+endif
+|مخزن|
+:خواندن کارهای فهرست;
+|سرویس|
+if (فهرست خالی است؟) then (خیر)
+  |cli|
+  :نمایش دلیل رد درخواست;
+  stop
+else (بله)
+endif
+|مخزن|
+:حذف فهرست;
+|cli|
+:نمایش «فهرست حذف شد»;
+stop
+@enduml
