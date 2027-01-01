@@ -1,0 +1,116 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ClassBackgroundColor #F7FAFD
+skinparam ClassBorderColor #2F6DA8
+skinparam ClassHeaderBackgroundColor #E3EEF9
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #888888
+skinparam PackageBackgroundColor white
+skinparam NoteBackgroundColor #FFF4D1
+skinparam NoteBorderColor #B88700
+hide circle
+hide empty members
+title مدل دامنه
+
+class User <<Entity>> {
+  - id: long
+  - username: Username
+  - passwordHash: PasswordHash
+  + User(id: long, username: Username, passwordHash: PasswordHash)
+  + id(): long
+  + username(): Username
+  + passwordHash(): PasswordHash
+}
+class TaskList <<Entity>> {
+  - id: long
+  - ownerId: long
+  - name: ListName
+  + TaskList(id: long, ownerId: long, name: ListName)
+  + id(): long
+  + ownerId(): long
+  + name(): ListName
+  + isOwnedBy(userId: long): boolean
+}
+class Task <<Entity>> {
+  - id: long
+  - listId: long
+  - title: TaskTitle
+  - priority: Priority
+  - deadline: Deadline
+  - status: TaskStatus
+  + Task(id: long, listId: long, title: TaskTitle, priority: Priority, deadline: Deadline)
+  + edit(newTitle: TaskTitle, newPriority: Priority, newDeadline: Deadline): void
+  + ensureEditable(): void
+  + changeStatus(newStatus: TaskStatus): void
+  + isUndone(): boolean
+  + isOverdue(today: LocalDate): boolean
+  + id(): long
+  + listId(): long
+  + title(): TaskTitle
+  + priority(): Priority
+  + deadline(): Optional<Deadline>
+  + status(): TaskStatus
+}
+class Username <<Value Object>> {
+  - value: String
+}
+class Password <<Value Object>> {
+  - value: String
+  + {static} MIN_LENGTH: int
+  + toString(): String
+}
+class PasswordHash <<Value Object>> {
+  - value: String
+}
+class ListName <<Value Object>> {
+  - value: String
+  + {static} MAX_LENGTH: int
+}
+class TaskTitle <<Value Object>> {
+  - value: String
+  + {static} MAX_LENGTH: int
+}
+class Deadline <<Value Object>> {
+  - date: LocalDate
+  + {static} recordedOn(today: LocalDate, date: LocalDate): Deadline
+  + hasPassed(today: LocalDate): boolean
+}
+enum Priority <<Value Object>> {
+  LOW
+  MEDIUM
+  HIGH
+  --
+  - label: String
+  + label(): String
+}
+enum TaskStatus <<Value Object>> {
+  UNDONE
+  DONE
+  --
+  - label: String
+  + label(): String
+}
+
+User "1" -- "0..*" TaskList : owns >
+TaskList "1" -- "0..*" Task : contains >
+User "1" *-- "1" Username
+User "1" *-- "1" PasswordHash
+TaskList "1" *-- "1" ListName
+Task "1" *-- "1" TaskTitle
+Task "1" *-- "0..1" Deadline
+Task "*" --> "1" Priority
+Task "*" --> "1" TaskStatus
+Password ..> PasswordHash : hashed into
+note bottom of TaskList
+  نام فهرست برای هر کاربر یکتاست.
+  فقط فهرست خالی حذف می‌شود.
+end note
+note bottom of Task
+  وضعیت اولیه: UNDONE
+  فقط کار UNDONE ویرایش می‌شود.
+end note
+@enduml
