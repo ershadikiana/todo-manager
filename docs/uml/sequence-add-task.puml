@@ -1,0 +1,65 @@
+@startuml
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ClassBackgroundColor #F7FAFD
+skinparam ClassBorderColor #2F6DA8
+skinparam ClassHeaderBackgroundColor #E3EEF9
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #888888
+skinparam PackageBackgroundColor white
+skinparam NoteBackgroundColor #FFF4D1
+skinparam NoteBorderColor #B88700
+hide circle
+hide empty members
+title نمودار توالی — افزودن کار (داستان ۷)
+
+skinparam SequenceLifeLineBorderColor #2F6DA8
+skinparam ParticipantBackgroundColor #E3EEF9
+skinparam ParticipantBorderColor #2F6DA8
+actor "کاربر" as u
+participant ": TaskHandler" as h
+participant ": TaskListService" as ls
+participant ": TaskService" as s
+participant ": Session" as c
+participant ": TaskListRepository" as lr
+participant ": TaskRepository" as tr
+
+u -> h : شناسهٔ فهرست
+h -> ls : getList(listId)
+ls -> c : require()
+c --> ls : user
+ls -> lr : findById(listId)
+lr --> ls : Optional<TaskList>
+alt فهرست وجود ندارد یا متعلق به فرد دیگری است
+  ls --> h : NotFoundException
+  h --> u : «مورد یافت نشد»
+else فهرست متعلق به کاربر است
+  ls --> h : list
+  u -> h : عنوان، اولویت، مهلت
+  h -> s : addTask(listId, rawTitle, priority, deadline)
+  s -> c : require()
+  c --> s : user
+  s -> lr : findById(listId)
+  lr --> s : Optional<TaskList>
+  alt عنوان یا مهلت نامعتبر است
+    s --> h : ValidationException
+    h --> u : پیام خطا
+  else همهٔ مقادیر معتبرند
+    s -> tr : nextId()
+    tr --> s : taskId
+    create participant "task: Task" as t
+    s -> t : new Task(taskId, listId, title, priority, deadline)
+    s -> tr : save(task)
+    tr --> s
+    s --> h : task
+    h --> u : شناسهٔ کار
+  end
+end
+note over h
+  خطاها را ConsoleApp می‌گیرد
+  و پیام آن‌ها را چاپ می‌کند.
+end note
+@enduml
