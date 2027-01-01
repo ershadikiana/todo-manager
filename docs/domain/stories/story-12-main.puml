@@ -1,0 +1,20 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۱۲ — مشاهدهٔ کارهای عقب‌افتاده (مسیر اصلی)
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "کارهای عقب‌افتاده" as o1
+rectangle "کارهای انجام‌نشده با مهلت قبل از امروز" as o2
+rectangle "کارها بر اساس مهلت و شناسه" as o3
+rectangle "کارها همراه با نام فهرست" as o4
+
+U --> o1 : ۱. درخواست می‌کند
+o1 --> S : از
+S --> o2 : ۲. پیدا می‌کند
+S --> o3 : ۳. مرتب می‌کند
+U <-- o4 : به
+o4 <-- S : ۴. نمایش می‌دهد
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!include style.iuml
+left to right direction
+title داستان ۷ — افزودن کار (مسیر اصلی)
+
+actor "کاربر" as U
+component "سامانهٔ\nمدیریت کارها" as S
+
+rectangle "شناسهٔ فهرست" as o1
+rectangle "وجود و مالکیت فهرست" as o2
+rectangle "عنوان، اولویت و مهلت اختیاری" as o3
+rectangle "درستی مقادیر کار" as o4
+rectangle "کار انجام‌نشده" as o5
+rectangle "شناسهٔ کار" as o6
+
+U --> o1 : ۱. وارد می‌کند
+o1 --> S : در
+S --> o2 : ۲. بررسی می‌کند
+U --> o3 : ۳. وارد می‌کند
+o3 --> S : در
+S --> o4 : ۴. بررسی می‌کند
+U <-- o5 : به فهرستِ
+o5 <-- S : ۵. می‌افزاید
+U <-- o6 : به
+o6 <-- S : ۶. نمایش می‌دهد
+@enduml
